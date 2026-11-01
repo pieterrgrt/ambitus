@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "accounts",
     "loopbaan",
+    "ontdekken",
 ]
 
 MIDDLEWARE = [
@@ -130,6 +131,16 @@ AMBITUS_MODEL = os.environ.get("AMBITUS_MODEL", "claude-opus-5-5")
 # How many AI actions (letters, directions, interview prep, feedback) one user
 # may run per calendar month. Staff accounts are not limited.
 AMBITUS_AI_MONTHLY_LIMIT = int(os.environ.get("AMBITUS_AI_MONTHLY_LIMIT", "40"))
+# Discovery: finding positions. Matching runs on a small, cheap model and has
+# its own monthly limit (each call scores up to 10 positions at once).
+AMBITUS_MATCH_MODEL = os.environ.get("AMBITUS_MATCH_MODEL", "claude-haiku-5-5")
+AMBITUS_MATCH_MONTHLY_LIMIT = int(os.environ.get("AMBITUS_MATCH_MONTHLY_LIMIT", "150"))
+# Adzuna job search API (developer.adzuna.com). Without these the Adzuna source is off.
+ADZUNA_APP_ID = os.environ.get("ADZUNA_APP_ID", "")
+ADZUNA_APP_KEY = os.environ.get("ADZUNA_APP_KEY", "")
+# Users enter URLs the server fetches, so internal addresses are refused. Allow
+# them only for Miniflux, and only if you run Miniflux yourself on a private network.
+AMBITUS_MINIFLUX_ALLOW_PRIVATE = env_bool("AMBITUS_MINIFLUX_ALLOW_PRIVATE", False)
 # How long an invite link stays valid.
 AMBITUS_INVITE_DAYS = int(os.environ.get("AMBITUS_INVITE_DAYS", "14"))
 # Public address, used to print full invite links from the command line.

@@ -41,4 +41,30 @@ def user_data(user):
             }
             for a in user.applications.all()
         ],
+        **discovery_data(user),
+    }
+
+
+def discovery_data(user):
+    from ontdekken.models import SearchSettings
+
+    search = SearchSettings.objects.filter(user=user).first()
+    secret = ["id", "user", "miniflux_token"]
+    return {
+        "search": model_to_dict(search, exclude=["id", "user"]) if search else None,
+        "sources": [model_to_dict(s, exclude=secret) for s in user.sources.all()],
+        "organisations": [
+            {
+                **model_to_dict(o, exclude=["id", "user", "careers_seen"]),
+                "facts": [model_to_dict(f, exclude=["id", "organisation"]) for f in o.facts.all()],
+            }
+            for o in user.organisations.all()
+        ],
+        "found_positions": [
+            {**model_to_dict(c, exclude=["id", "user", "url_key"]), "found_at": c.found_at}
+            for c in user.candidates.all()
+        ],
+        "learned_preferences": [
+            {"label": p.label, "weight": p.weight, "manual": p.manual} for p in user.preferences.all()
+        ],
     }

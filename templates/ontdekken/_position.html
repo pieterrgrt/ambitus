@@ -1,0 +1,28 @@
+{% load i18n %}<article class="card position">
+  <div class="row between" style="align-items:flex-start;flex-wrap:nowrap">
+    <div style="min-width:0">
+      <h3><a href="{{ c.url }}" target="_blank" rel="noopener noreferrer">{{ c.title }}</a></h3>
+      <span class="muted">{{ c.organisation_name }}{% if c.location %} · {{ c.location }}{% endif %}</span>
+    </div>
+    {% if c.matched_at %}<span class="pill score{% if c.score >= 80 %} high{% elif c.score >= 50 %} mid{% endif %}" title="{% translate 'Score' %}">{{ c.score }}</span>{% endif %}
+  </div>
+  {% if c.summary %}<p style="margin:8px 0 0">{{ c.summary }}</p>{% endif %}
+  {% if c.filter_reason %}<p class="help">{{ c.filter_reason }}</p>{% endif %}
+  <div class="tags">
+    {% if c.deadline %}<span class="pill{% if c.deadline < today %} overdue{% endif %}">{% translate "Deadline" %} {{ c.deadline|date:"j M" }}</span>{% endif %}
+    {% if c.start_date %}<span class="pill">{% translate "Start" %} {{ c.start_date|date:"M Y" }}</span>{% endif %}
+    {% for t in c.topics %}<span class="pill">{{ t }}</span>{% endfor %}
+    <span class="pill">{{ c.get_origin_display }}</span>
+  </div>
+  {% if c.description %}<details><summary>{% translate "Vacaturetekst" %}</summary><p>{{ c.description|truncatechars:3000|linebreaksbr }}</p></details>{% endif %}
+  <div class="actions">
+    {% if c.status == 'nieuw' %}
+      <form method="post" action="{% url 'candidate_add' c.pk %}">{% csrf_token %}<button class="button primary small" type="submit">+ {% translate "Op mijn lijst" %}</button></form>
+      <form method="post" action="{% url 'candidate_hide' c.pk %}">{% csrf_token %}<button class="button small" type="submit">{% translate "Niet voor mij" %}</button></form>
+    {% elif c.status == 'toegevoegd' and c.application %}
+      <a class="button small" href="{{ c.application.get_absolute_url }}">{% translate "Naar sollicitatie" %}</a>
+    {% else %}
+      <form method="post" action="{% url 'candidate_restore' c.pk %}">{% csrf_token %}<input type="hidden" name="terug" value="{{ c.status }}"><button class="button small" type="submit">{% translate "Toch tonen" %}</button></form>
+    {% endif %}
+  </div>
+</article>

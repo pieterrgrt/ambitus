@@ -15,6 +15,21 @@ services:
       db:
         condition: service_healthy
 
+  # Checks everyone's sources and careers pages a few times a day.
+  discover:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://ambitus:${POSTGRES_PASSWORD}@db:5432/ambitus
+    command: >
+      sh -c "sleep 120; while true; do python manage.py ontdekken_run; sleep ${AMBITUS_DISCOVER_INTERVAL:-14400}; done"
+    depends_on:
+      db:
+        condition: service_healthy
+      web:
+        condition: service_started
+
   db:
     image: postgres:17
     restart: unless-stopped

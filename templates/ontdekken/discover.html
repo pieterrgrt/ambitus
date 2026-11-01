@@ -1,0 +1,53 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Ontdekken" %} · Ambitus{% endblock %}
+{% block content %}
+<div class="row between">
+  <h1 style="margin:0">{% translate "Ontdekken" %}</h1>
+  {% if has_sources %}
+    <form method="post" action="{% url 'discover_run' %}">{% csrf_token %}
+      <button class="button primary small" type="submit" data-busy="{% translate 'Zoeken…' %}">{% translate "Nu zoeken" %}</button>
+    </form>
+  {% endif %}
+</div>
+{% include "ontdekken/_subnav.html" with page="discover" %}
+
+{% if not has_sources %}
+  <div class="card">
+    <p>{% translate "Ambitus zoekt voor je in vacaturebanken, RSS-feeds en op de carrièrepagina's van organisaties die je kiest, en zet bovenaan wat het best bij je past." %}</p>
+    <ol class="steps">
+      <li><a href="{% url 'search_settings' %}">{% translate "Vertel wat je zoekt" %}</a></li>
+      <li><a href="{% url 'source_list' %}">{% translate "Kies waar Ambitus kijkt" %}</a></li>
+    </ol>
+  </div>
+{% endif %}
+
+<p class="row" style="margin:0 0 14px">
+  <a class="pill{% if show == 'nieuw' %} s-verstuurd{% endif %}" href="?toon=nieuw">{% translate "Nieuw" %}</a>
+  <a class="pill{% if show == 'gefilterd' %} s-verstuurd{% endif %}" href="?toon=gefilterd">{% translate "Weggefilterd" %}</a>
+  <a class="pill{% if show == 'verborgen' %} s-verstuurd{% endif %}" href="?toon=verborgen">{% translate "Niet voor mij" %}</a>
+</p>
+
+{% for c in good %}{% include "ontdekken/_position.html" %}{% empty %}
+  {% if show == 'nieuw' and not unscored and not low %}<div class="card"><p class="muted">{% translate "Nog niets nieuws. Ambitus kijkt een paar keer per dag." %}</p></div>
+  {% elif show != 'nieuw' %}<div class="card"><p class="muted">{% translate "Niets hier." %}</p></div>{% endif %}
+{% endfor %}
+
+{% if unscored %}
+  <h2 class="eyebrow" style="margin-top:20px">{% translate "Nog zonder score" %} · {{ unscored|length }}</h2>
+  {% for c in unscored %}{% include "ontdekken/_position.html" %}{% endfor %}
+{% endif %}
+
+{% if low %}
+  <details class="card"><summary>{% blocktranslate count n=low|length with min=search.min_score %}{{ n }} positie onder je drempel ({{ min }}){% plural %}{{ n }} posities onder je drempel ({{ min }}){% endblocktranslate %}</summary>
+    {% for c in low %}{% include "ontdekken/_position.html" %}{% endfor %}
+  </details>
+{% endif %}
+
+<details class="card" style="margin-top:24px"><summary>{% translate "Zelf een vacature gevonden?" %}</summary>
+  <form method="post" action="{% url 'discover_share' %}">{% csrf_token %}
+    {% with form=share_form %}{% include "_form.html" %}{% endwith %}
+    <button class="button primary" type="submit" data-busy="{% translate 'Even geduld…' %}">{% translate "Toevoegen en beoordelen" %}</button>
+  </form>
+</details>
+{% if remaining is not None %}<p class="budget">{% blocktranslate count n=remaining %}Nog {{ n }} score-ronde deze maand (tien posities per ronde).{% plural %}Nog {{ n }} score-rondes deze maand (tien posities per ronde).{% endblocktranslate %}</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Wat je zoekt" %} · Ambitus{% endblock %}
+{% block content %}
+<h1 style="margin:0">{% translate "Wat je zoekt" %}</h1>
+{% include "ontdekken/_subnav.html" with page="settings" %}
+<form method="post">{% csrf_token %}
+  {% for error in form.non_field_errors %}<p class="message error">{{ error }}</p>{% endfor %}
+  <div class="card">
+    {% include "_field.html" with field=form.wishes %}
+    {% include "_field.html" with field=form.keywords %}
+    {% include "_field.html" with field=form.exclude_words %}
+  </div>
+  <div class="card">
+    {% include "_field.html" with field=form.countries %}
+    {% include "_field.html" with field=form.work_languages %}
+    {% include "_field.html" with field=form.want_internship %}
+    {% include "_field.html" with field=form.want_job %}
+    <div class="grid-2">
+      {% include "_field.html" with field=form.window_start %}
+      {% include "_field.html" with field=form.window_end %}
+    </div>
+    {% include "_field.html" with field=form.hide_civiel_effect %}
+    {% include "_field.html" with field=form.min_score %}
+  </div>
+  <button class="button primary" type="submit">{% translate "Opslaan" %}</button>
+</form>
+
+<h2>{% translate "Wat Ambitus van je leerde" %}</h2>
+<div class="card">
+  <p class="help" style="margin-top:0">{% translate "Als je posities op je lijst zet of wegklikt, telt Ambitus dat mee in de score van nieuwe posities. Hier kun je dat bijsturen." %}</p>
+  {% if preferences %}
+    <ul class="list">
+      {% for p in preferences %}
+        <li class="weight">
+          <span>{{ p.label }} <span class="pill score{% if p.weight > 0 %} high{% elif p.weight < 0 %} overdue{% endif %}">{% if p.weight > 0 %}+{% endif %}{{ p.weight }}</span>{% if p.manual %} <span class="muted">· {% translate "zelf ingesteld" %}</span>{% endif %}</span>
+          <form method="post" action="{% url 'preference_set' p.pk %}" class="row" style="gap:6px">{% csrf_token %}
+            <button class="button small" name="actie" value="minder" type="submit" aria-label="{% translate 'Minder' %}">−</button>
+            <button class="button small" name="actie" value="meer" type="submit" aria-label="{% translate 'Meer' %}">+</button>
+            <button class="button small" name="actie" value="wissen" type="submit" aria-label="{% translate 'Wissen' %}">×</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">{% translate "Nog niets geleerd." %}</p>
+  {% endif %}
+</div>
+{% endblock %}

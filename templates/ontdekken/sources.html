@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Bronnen" %} · Ambitus{% endblock %}
+{% block content %}
+<h1 style="margin:0">{% translate "Bronnen" %}</h1>
+{% include "ontdekken/_subnav.html" with page="sources" %}
+{% for s in sources %}
+  <a class="card" href="{% url 'source_edit' s.pk %}">
+    <div class="row between"><strong>{{ s.name }}</strong><span class="pill">{{ s.get_kind_display }}</span></div>
+    {% if not s.active %}<span class="muted">{% translate "Uit" %}</span>
+    {% elif s.last_error %}<p class="error">{{ s.last_error }}</p>
+    {% elif s.last_run %}<span class="muted">{% blocktranslate with when=s.last_run|timesince n=s.last_count %}{{ when }} geleden · {{ n }} nieuw{% endblocktranslate %}</span>
+    {% else %}<span class="muted">{% translate "Nog niet gecontroleerd" %}</span>{% endif %}
+  </a>
+{% empty %}
+  <div class="card"><p>{% translate "Nog geen bronnen. Ambitus kijkt een paar keer per dag in elke bron of er nieuwe posities zijn." %}</p></div>
+{% endfor %}
+<h2>{% translate "Bron toevoegen" %}</h2>
+<div class="grid-2">
+  <a class="card" href="{% url 'source_new' %}?soort=adzuna"><h3>Adzuna</h3><p class="muted">{% translate "Vacaturebank met banen en stages uit heel Europa. Je zoekt per land." %}</p></a>
+  <a class="card" href="{% url 'source_new' %}?soort=rss"><h3>{% translate "RSS-feed" %}</h3><p class="muted">{% translate "Veel vacaturesites en organisaties bieden een feed met nieuwe vacatures." %}</p></a>
+  <a class="card" href="{% url 'source_new' %}?soort=miniflux"><h3>Miniflux</h3><p class="muted">{% translate "Je eigen feedlezer: Ambitus leest je ongelezen items." %}</p></a>
+  <a class="card" href="{% url 'organisation_list' %}"><h3>{% translate "Carrièrepagina's" %}</h3><p class="muted">{% translate "Houd de vacaturepagina van een organisatie in de gaten." %}</p></a>
+</div>
+{% endblock %}

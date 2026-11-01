@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Organisaties" %} · Ambitus{% endblock %}
+{% block content %}
+<div class="row between">
+  <h1 style="margin:0">{% translate "Organisaties" %}</h1>
+  <a class="button primary small" href="{% url 'organisation_new' %}">+ {% translate "Nieuw" %}</a>
+</div>
+{% include "ontdekken/_subnav.html" with page="organisations" %}
+<p class="help" style="margin-top:0">{% translate "Plekken waar je wilt werken, ook als ze geen vacature hebben. Ambitus kan uitzoeken of ze stagiairs nemen en hun carrièrepagina volgen." %}</p>
+{% for o in organisations %}
+  <a class="card" href="{{ o.get_absolute_url }}">
+    <div class="row between"><strong>{{ o.name }}</strong><span class="pill">{{ o.get_kind_display }}</span></div>
+    <span class="muted">{% if o.city %}{{ o.city }}{% endif %}{% if o.city and o.country %}, {% endif %}{{ o.country }}{% if o.takes_interns != 'onbekend' %} · {{ o.get_takes_interns_display }}{% endif %}{% if o.watch_careers %} · {% translate "gevolgd" %}{% endif %}</span>
+  </a>
+{% empty %}
+  <div class="card"><p class="muted">{% translate "Nog geen organisaties. Voeg er zelf een toe of laat Ambitus suggesties doen." %}</p></div>
+{% endfor %}
+
+<h2>{% translate "Suggesties van Ambitus" %}</h2>
+<form method="post" class="card">{% csrf_token %}
+  {% include "_form.html" %}
+  <p class="help">{% translate "Ambitus zoekt op het web en noemt bij elk feit de bron. Controleer de bron voordat je erop vertrouwt." %}</p>
+  {% translate "Organisaties zoeken" as label %}{% include "_ai_submit.html" %}
+  {% include "_ai_budget.html" %}
+</form>
+{% endblock %}

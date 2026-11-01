@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<p class="eyebrow"><a href="{% if item.pk %}{{ item.get_absolute_url }}{% else %}{% url 'organisation_list' %}{% endif %}">← {% if item.pk %}{{ item.name }}{% else %}{% translate "Organisaties" %}{% endif %}</a></p>
+<h1>{% if item.pk %}{% translate "Bewerken" %}{% else %}{% translate "Nieuwe organisatie" %}{% endif %}</h1>
+<form method="post">{% csrf_token %}
+  <div class="card">{% include "_form.html" %}</div>
+  <div class="actions">
+    <button class="button primary" type="submit">{% translate "Opslaan" %}</button>
+    <a class="button" href="{% if item.pk %}{{ item.get_absolute_url }}{% else %}{% url 'organisation_list' %}{% endif %}">{% translate "Annuleren" %}</a>
+  </div>
+</form>
+{% endblock %}

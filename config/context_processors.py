@@ -13,6 +13,8 @@ def ambitus(request):
     name = match.url_name if match else ""
     if name in SECTIONS:
         section = SECTIONS[name]
+    elif match and match.route.startswith("ontdekken/"):
+        section = "discover"
     elif match and match.route.startswith("sollicitaties/"):
         section = "applications"
     else:

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-28 10:15+0100\n"
+"POT-Creation-Date: 2026-11-01 17:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -70,7 +70,8 @@ msgstr ""
 "Bienvenue sur Ambitus ! Commence par ton profil, Ambitus pourra mieux "
 "t'aider."
 
-#: accounts/views.py:54 loopbaan/views.py:189 loopbaan/views.py:299
+#: accounts/views.py:54 loopbaan/views.py:193 loopbaan/views.py:303
+#: ontdekken/views.py:332
 msgid "Opgeslagen."
 msgstr "Enregistré."
 
@@ -206,23 +207,25 @@ msgstr "Refusée"
 msgid "Gestopt"
 msgstr "Abandonnée"
 
-#: loopbaan/models.py:93
+#: loopbaan/models.py:93 ontdekken/models.py:251
 msgid "Organisatie"
 msgstr "Organisation"
 
-#: loopbaan/models.py:94
+#: loopbaan/models.py:94 ontdekken/models.py:250
 msgid "Functie"
 msgstr "Poste"
 
-#: loopbaan/models.py:95
+#: loopbaan/models.py:95 ontdekken/forms.py:134
 msgid "Link naar de vacature"
 msgstr "Lien vers l'offre"
 
-#: loopbaan/models.py:96
+#: loopbaan/models.py:96 ontdekken/models.py:110 ontdekken/models.py:252
 msgid "Plaats"
 msgstr "Lieu"
 
-#: loopbaan/models.py:98 templates/loopbaan/application_detail.html:44
+#: loopbaan/models.py:98 ontdekken/forms.py:136 ontdekken/models.py:254
+#: templates/loopbaan/application_detail.html:44
+#: templates/ontdekken/_position.html:17
 msgid "Vacaturetekst"
 msgstr "Texte de l'offre"
 
@@ -237,6 +240,7 @@ msgid "Status"
 msgstr "Statut"
 
 #: loopbaan/models.py:103 templates/loopbaan/application_detail.html:18
+#: templates/ontdekken/_position.html:12
 msgid "Deadline"
 msgstr "Date limite"
 
@@ -252,7 +256,8 @@ msgstr "Quand"
 msgid "Contactpersoon"
 msgstr "Contact"
 
-#: loopbaan/models.py:107
+#: loopbaan/models.py:107 ontdekken/models.py:166
+#: templates/ontdekken/organisation_detail.html:15
 msgid "Notities"
 msgstr "Notes"
 
@@ -308,7 +313,7 @@ msgstr "Qu'est-ce qui te freine, ou de quoi doutes-tu ?"
 msgid "Wat wil je in je eerste baan absoluut niet?"
 msgstr "Que ne veux-tu surtout pas dans ton premier emploi ?"
 
-#: loopbaan/views.py:30
+#: loopbaan/views.py:31
 msgid ""
 "Je hebt deze maand je AI-acties opgebruikt. Volgende maand kun je weer "
 "verder."
@@ -316,46 +321,46 @@ msgstr ""
 "Tu as utilisé toutes tes actions IA ce mois-ci. Tu pourras continuer le mois"
 " prochain."
 
-#: loopbaan/views.py:32
+#: loopbaan/views.py:33
 msgid ""
 "Hier kon Ambitus geen antwoord op geven. Pas je tekst aan en probeer het "
 "opnieuw."
 msgstr "Ambitus n'a pas pu répondre. Modifie ton texte et réessaie."
 
-#: loopbaan/views.py:33
+#: loopbaan/views.py:34
 msgid "Het is even druk. Probeer het over een minuut opnieuw."
 msgstr "C'est chargé en ce moment. Réessaie dans une minute."
 
-#: loopbaan/views.py:34
+#: loopbaan/views.py:35
 msgid "Ambitus kon de AI niet bereiken. Probeer het later opnieuw."
 msgstr "Ambitus n'a pas pu joindre l'IA. Réessaie plus tard."
 
-#: loopbaan/views.py:35
+#: loopbaan/views.py:36
 msgid "De AI is nog niet goed ingesteld. Laat het de beheerder weten."
 msgstr "L'IA n'est pas encore bien configurée. Préviens l'administrateur."
 
-#: loopbaan/views.py:36
+#: loopbaan/views.py:37
 msgid "Er ging iets mis. Probeer het opnieuw."
 msgstr "Une erreur s'est produite. Réessaie."
 
-#: loopbaan/views.py:84
+#: loopbaan/views.py:85
 msgid "Je profiel is opgeslagen."
 msgstr "Ton profil a été enregistré."
 
-#: loopbaan/views.py:129 loopbaan/views.py:212 loopbaan/views.py:310
-#: loopbaan/views.py:398
+#: loopbaan/views.py:133 loopbaan/views.py:216 loopbaan/views.py:314
+#: loopbaan/views.py:402 ontdekken/views.py:225 ontdekken/views.py:423
 msgid "Verwijderd."
 msgstr "Supprimé."
 
-#: loopbaan/views.py:158
+#: loopbaan/views.py:162 ontdekken/views.py:159
 msgid "Toegevoegd."
 msgstr "Ajouté."
 
-#: loopbaan/views.py:244
+#: loopbaan/views.py:248
 msgid "Motivatiebrief schrijven"
 msgstr "Écrire une lettre de motivation"
 
-#: loopbaan/views.py:245
+#: loopbaan/views.py:249
 msgid ""
 "Ambitus schrijft een eerste versie op basis van je profiel, je cv en de "
 "vacaturetekst. Daarna pas je hem zelf aan."
@@ -363,26 +368,26 @@ msgstr ""
 "Ambitus rédige une première version à partir de ton profil, de ton CV et de "
 "l'offre. Ensuite, tu l'adaptes toi-même."
 
-#: loopbaan/views.py:271 templates/loopbaan/application_detail.html:30
+#: loopbaan/views.py:275 templates/loopbaan/application_detail.html:30
 msgid "Cv afstemmen"
 msgstr "Adapter ton CV"
 
-#: loopbaan/views.py:272
+#: loopbaan/views.py:276
 msgid ""
 "Ambitus vergelijkt je cv met de vacature en zegt wat je kunt aanpassen."
 msgstr "Ambitus compare ton CV à l'offre et te dit quoi modifier."
 
-#: loopbaan/views.py:288
+#: loopbaan/views.py:292
 msgid "Woorden uit de vacature:"
 msgstr "Mots de l'offre :"
 
-#: loopbaan/views.py:339 templates/loopbaan/application_detail.html:31
+#: loopbaan/views.py:343 templates/loopbaan/application_detail.html:31
 #: templates/loopbaan/interview_detail.html:2
 #: templates/loopbaan/interview_detail.html:5
 msgid "Gesprek voorbereiden"
 msgstr "Préparer l'entretien"
 
-#: loopbaan/views.py:340
+#: loopbaan/views.py:344
 msgid ""
 "Ambitus bedenkt de vragen die je waarschijnlijk krijgt, met uitleg hoe je ze"
 " aanpakt. Daarna kun je antwoorden oefenen en feedback krijgen."
@@ -390,13 +395,510 @@ msgstr ""
 "Ambitus imagine les questions qu'on te posera probablement et explique "
 "comment y répondre. Ensuite, tu peux t'entraîner et recevoir des retours."
 
-#: loopbaan/views.py:377
+#: loopbaan/views.py:381
 msgid "Schrijf eerst een antwoord."
 msgstr "Écris d'abord une réponse."
 
-#: loopbaan/views.py:400 templates/loopbaan/application_detail.html:39
+#: loopbaan/views.py:404 templates/loopbaan/application_detail.html:39
 msgid "Gespreksvoorbereiding"
 msgstr "Préparation d'entretien"
+
+#: ontdekken/forms.py:23 ontdekken/models.py:56
+msgid "Landen"
+msgstr "Pays"
+
+#: ontdekken/forms.py:23 ontdekken/models.py:56
+msgid "Leeg is alle landen."
+msgstr "Vide signifie tous les pays."
+
+#: ontdekken/forms.py:25 ontdekken/models.py:58
+msgid "Talen waarin je kunt werken"
+msgstr "Langues dans lesquelles tu peux travailler"
+
+#: ontdekken/forms.py:28 ontdekken/models.py:58
+msgid "Posities die een andere taal vereisen, vallen af."
+msgstr "Les postes qui exigent une autre langue sont écartés."
+
+#: ontdekken/forms.py:80 ontdekken/forms.py:101 ontdekken/models.py:108
+#: ontdekken/models.py:154
+msgid "Land"
+msgstr "Pays"
+
+#: ontdekken/forms.py:90
+msgid "Leeg laten om de huidige sleutel te houden."
+msgstr "Laisse vide pour garder la clé actuelle."
+
+#: ontdekken/forms.py:122
+msgid "Vul de pagina in die Ambitus in de gaten moet houden."
+msgstr "Indique la page qu'Ambitus doit surveiller."
+
+#: ontdekken/forms.py:139
+msgid "Niet nodig als de pagina openbaar is; Ambitus leest hem dan zelf."
+msgstr "Pas nécessaire si la page est publique ; Ambitus la lira lui-même."
+
+#: ontdekken/forms.py:145
+msgid "Wat voor organisaties zoek je?"
+msgstr "Quel genre d'organisations cherches-tu ?"
+
+#: ontdekken/forms.py:147
+msgid ""
+"Bijvoorbeeld: kantoren in Parijs met een praktijk in IT-recht die stagiairs "
+"nemen."
+msgstr ""
+"Par exemple : cabinets à Paris avec une activité en droit du numérique qui "
+"prennent des stagiaires."
+
+#: ontdekken/matching.py:62
+#, python-format
+msgid "Bevat “%(word)s”"
+msgstr "Contient « %(word)s »"
+
+#: ontdekken/matching.py:67
+msgid "Geen van je zoekwoorden"
+msgstr "Aucun de tes mots-clés"
+
+#: ontdekken/matching.py:70 ontdekken/matching.py:88
+#, python-format
+msgid "Ander land (%(country)s)"
+msgstr "Autre pays (%(country)s)"
+
+#: ontdekken/matching.py:90
+msgid "Stage of traineeship"
+msgstr "Stage ou programme de trainee"
+
+#: ontdekken/matching.py:92
+msgid "Baan, geen stage"
+msgstr "Emploi, pas un stage"
+
+#: ontdekken/matching.py:95
+#, python-format
+msgid "Vereist %(languages)s"
+msgstr "Exige %(languages)s"
+
+#: ontdekken/matching.py:97
+#, python-format
+msgid "Begint pas op %(date)s"
+msgstr "Ne commence que le %(date)s"
+
+#: ontdekken/matching.py:99
+msgid "Civiel effect vereist"
+msgstr "Civiel effect exigé"
+
+#: ontdekken/matching.py:101
+msgid "Deadline verstreken"
+msgstr "Date limite dépassée"
+
+#: ontdekken/models.py:15
+msgid "Nederland"
+msgstr "Pays-Bas"
+
+#: ontdekken/models.py:16
+msgid "België"
+msgstr "Belgique"
+
+#: ontdekken/models.py:17
+msgid "Luxemburg"
+msgstr "Luxembourg"
+
+#: ontdekken/models.py:18
+msgid "Frankrijk"
+msgstr "France"
+
+#: ontdekken/models.py:19
+msgid "Duitsland"
+msgstr "Allemagne"
+
+#: ontdekken/models.py:20
+msgid "Oostenrijk"
+msgstr "Autriche"
+
+#: ontdekken/models.py:21
+msgid "Zwitserland"
+msgstr "Suisse"
+
+#: ontdekken/models.py:22
+msgid "Ierland"
+msgstr "Irlande"
+
+#: ontdekken/models.py:23
+msgid "Verenigd Koninkrijk"
+msgstr "Royaume-Uni"
+
+#: ontdekken/models.py:26
+msgid "Nederlands"
+msgstr "Néerlandais"
+
+#: ontdekken/models.py:27
+msgid "Engels"
+msgstr "Anglais"
+
+#: ontdekken/models.py:28
+msgid "Frans"
+msgstr "Français"
+
+#: ontdekken/models.py:29
+msgid "Duits"
+msgstr "Allemand"
+
+#: ontdekken/models.py:30
+msgid "Spaans"
+msgstr "Espagnol"
+
+#: ontdekken/models.py:31
+msgid "Italiaans"
+msgstr "Italien"
+
+#: ontdekken/models.py:44
+msgid "Wat zoek je?"
+msgstr "Que cherches-tu ?"
+
+#: ontdekken/models.py:46
+msgid ""
+"In je eigen woorden. Bijvoorbeeld: stage in EU-AI-recht of "
+"gegevensbescherming, liefst in Parijs, vanaf maart 2027."
+msgstr ""
+"Avec tes propres mots. Par exemple : stage en droit européen de l'IA ou "
+"protection des données, idéalement à Paris, à partir de mars 2027."
+
+#: ontdekken/models.py:49
+msgid "Zoekwoorden"
+msgstr "Mots-clés"
+
+#: ontdekken/models.py:51
+msgid ""
+"Eén per regel, in de talen van de vacatures. Ambitus zoekt hiermee en "
+"filtert er vooraf op, zonder AI."
+msgstr ""
+"Un par ligne, dans les langues des offres. Ambitus s'en sert pour chercher "
+"et pour filtrer d'abord, sans IA."
+
+#: ontdekken/models.py:54
+msgid "Nooit tonen als dit erin staat"
+msgstr "Ne jamais afficher si ça contient"
+
+#: ontdekken/models.py:54
+msgid "Eén per regel, bijvoorbeeld: senior, 5 jaar ervaring."
+msgstr "Un par ligne, par exemple : senior, 5 ans d'expérience."
+
+#: ontdekken/models.py:60
+msgid "Stages en traineeships"
+msgstr "Stages et programmes de trainee"
+
+#: ontdekken/models.py:61
+msgid "Banen"
+msgstr "Emplois"
+
+#: ontdekken/models.py:62
+msgid "Beschikbaar vanaf"
+msgstr "Disponible à partir du"
+
+#: ontdekken/models.py:64
+msgid "Beschikbaar tot"
+msgstr "Disponible jusqu'au"
+
+#: ontdekken/models.py:64
+msgid "Een stage die later begint, valt af. Leeg is geen grens."
+msgstr ""
+"Un stage qui commence plus tard est écarté. Vide signifie sans limite."
+
+#: ontdekken/models.py:67
+msgid "Verberg posities waarvoor civiel effect vereist is"
+msgstr ""
+"Masquer les postes qui exigent un diplôme de droit néerlandais avec civiel "
+"effect"
+
+#: ontdekken/models.py:69
+msgid "Bijvoorbeeld de Nederlandse advocatuur of rechterlijke macht."
+msgstr "Par exemple le barreau ou la magistrature aux Pays-Bas."
+
+#: ontdekken/models.py:72
+msgid "Vanaf welke score is iets de moeite waard?"
+msgstr "À partir de quel score ça vaut le coup ?"
+
+#: ontdekken/models.py:72
+msgid "Lager scorende posities staan ingeklapt."
+msgstr "Les postes avec un score plus bas sont repliés."
+
+#: ontdekken/models.py:101 templates/ontdekken/sources.html:20
+msgid "RSS-feed"
+msgstr "Flux RSS"
+
+#: ontdekken/models.py:104 ontdekken/models.py:152
+msgid "Soort"
+msgstr "Type"
+
+#: ontdekken/models.py:105 ontdekken/models.py:151
+msgid "Naam"
+msgstr "Nom"
+
+#: ontdekken/models.py:106
+msgid "Actief"
+msgstr "Actif"
+
+#: ontdekken/models.py:109
+msgid "Zoekopdracht"
+msgstr "Recherche"
+
+#: ontdekken/models.py:109
+msgid "Bijvoorbeeld: stage droit numérique"
+msgstr "Par exemple : stage droit numérique"
+
+#: ontdekken/models.py:112
+msgid "Adres van de feed"
+msgstr "Adresse du flux"
+
+#: ontdekken/models.py:114
+msgid "Adres van je Miniflux"
+msgstr "Adresse de ton Miniflux"
+
+#: ontdekken/models.py:116
+msgid "API-sleutel"
+msgstr "Clé API"
+
+#: ontdekken/models.py:116
+msgid "Miniflux → Instellingen → API-sleutels."
+msgstr "Miniflux → Paramètres → Clés d'API."
+
+#: ontdekken/models.py:119
+msgid "Categorie-nummer"
+msgstr "Numéro de catégorie"
+
+#: ontdekken/models.py:119
+msgid "Leeg is alle ongelezen items."
+msgstr "Vide signifie tous les éléments non lus."
+
+#: ontdekken/models.py:137
+msgid "Advocatenkantoor"
+msgstr "Cabinet d'avocats"
+
+#: ontdekken/models.py:138
+msgid "Toezichthouder"
+msgstr "Autorité de contrôle"
+
+#: ontdekken/models.py:139
+msgid "EU-instelling"
+msgstr "Institution de l'UE"
+
+#: ontdekken/models.py:140
+msgid "Overheid"
+msgstr "Administration"
+
+#: ontdekken/models.py:141
+msgid "Legal tech"
+msgstr "Legaltech"
+
+#: ontdekken/models.py:142
+msgid "Bedrijf"
+msgstr "Entreprise"
+
+#: ontdekken/models.py:143 ontdekken/models.py:191
+msgid "Overig"
+msgstr "Autre"
+
+#: ontdekken/models.py:146
+msgid "Neemt stagiairs"
+msgstr "Prend des stagiaires"
+
+#: ontdekken/models.py:147
+msgid "Neemt geen stagiairs"
+msgstr "Ne prend pas de stagiaires"
+
+#: ontdekken/models.py:148
+msgid "Onbekend"
+msgstr "Inconnu"
+
+#: ontdekken/models.py:153
+msgid "Stad"
+msgstr "Ville"
+
+#: ontdekken/models.py:155 templates/ontdekken/organisation_detail.html:11
+msgid "Website"
+msgstr "Site web"
+
+#: ontdekken/models.py:157 templates/ontdekken/organisation_detail.html:12
+msgid "Pagina met vacatures of stages"
+msgstr "Page des offres ou des stages"
+
+#: ontdekken/models.py:160
+msgid "Deze pagina in de gaten houden"
+msgstr "Surveiller cette page"
+
+#: ontdekken/models.py:162
+msgid ""
+"Ambitus kijkt één keer per dag of er nieuwe links bij komen. Alleen als de "
+"site dat toestaat (robots.txt)."
+msgstr ""
+"Ambitus vérifie une fois par jour s'il y a de nouveaux liens. Seulement si "
+"le site l'autorise (robots.txt)."
+
+#: ontdekken/models.py:164 templates/ontdekken/organisation_detail.html:10
+msgid "Stagiairs"
+msgstr "Stagiaires"
+
+#: ontdekken/models.py:165 templates/ontdekken/organisation_detail.html:14
+msgid "Ken je er iemand?"
+msgstr "Tu connais quelqu'un là-bas ?"
+
+#: ontdekken/models.py:165
+msgid "Wie, en hoe je die persoon kent."
+msgstr "Qui, et comment tu connais cette personne."
+
+#: ontdekken/models.py:187
+msgid "Stages"
+msgstr "Stages"
+
+#: ontdekken/models.py:188
+msgid "Aanmeldperiode"
+msgstr "Période de candidature"
+
+#: ontdekken/models.py:189
+msgid "Praktijk"
+msgstr "Domaine d'activité"
+
+#: ontdekken/models.py:190
+msgid "Contact"
+msgstr "Contact"
+
+#: ontdekken/models.py:194
+msgid "Gevonden door Ambitus"
+msgstr "Trouvé par Ambitus"
+
+#: ontdekken/models.py:195
+msgid "Zelf ingevuld"
+msgstr "Rempli par toi"
+
+#: ontdekken/models.py:196
+msgid "Startlijst"
+msgstr "Liste de départ"
+
+#: ontdekken/models.py:199
+msgid "Onderwerp"
+msgstr "Sujet"
+
+#: ontdekken/models.py:200
+msgid "Wat"
+msgstr "Quoi"
+
+#: ontdekken/models.py:201 templates/ontdekken/organisation_detail.html:29
+msgid "Bron"
+msgstr "Source"
+
+#: ontdekken/models.py:202
+msgid "Datum op de bron"
+msgstr "Date sur la source"
+
+#: ontdekken/models.py:203
+msgid "Gecontroleerd op"
+msgstr "Vérifié le"
+
+#: ontdekken/models.py:205
+msgid "Zeker"
+msgstr "Sûr"
+
+#: ontdekken/models.py:205
+msgid "Alleen aanvinken als je de bron zelf hebt gelezen."
+msgstr "Coche seulement si tu as lu la source toi-même."
+
+#: ontdekken/models.py:207
+msgid "Aanmelden vanaf"
+msgstr "Candidatures à partir du"
+
+#: ontdekken/models.py:208
+msgid "Aanmelden tot"
+msgstr "Candidatures jusqu'au"
+
+#: ontdekken/models.py:209
+msgid "Elk jaar"
+msgstr "Chaque année"
+
+#: ontdekken/models.py:230 templates/loopbaan/applications.html:6
+#: templates/loopbaan/home.html:18 templates/ontdekken/discover.html:25
+#: templates/ontdekken/organisations.html:6
+msgid "Nieuw"
+msgstr "Nouveau"
+
+#: ontdekken/models.py:231 templates/ontdekken/_position.html:20
+msgid "Op mijn lijst"
+msgstr "Sur ma liste"
+
+#: ontdekken/models.py:232
+msgid "Niet tonen"
+msgstr "Ne pas afficher"
+
+#: ontdekken/models.py:233 templates/ontdekken/discover.html:26
+msgid "Weggefilterd"
+msgstr "Filtré"
+
+#: ontdekken/models.py:239
+msgid "Carrièrepagina"
+msgstr "Page carrières"
+
+#: ontdekken/models.py:240
+msgid "Zelf gedeeld"
+msgstr "Partagé par toi"
+
+#: ontdekken/models.py:248
+msgid "Link"
+msgstr "Lien"
+
+#: ontdekken/views.py:68
+msgid "Op je lijst gezet. Hier kun je verder met je brief en je gesprek."
+msgstr "Ajouté à ta liste. Continue ici avec ta lettre et ton entretien."
+
+#: ontdekken/views.py:92
+msgid "Staat weer bij Nieuw."
+msgstr "De retour dans Nouveau."
+
+#: ontdekken/views.py:99
+msgid ""
+"Je hebt deze maand je scores opgebruikt. Nieuwe posities staan zonder score "
+"in de lijst."
+msgstr ""
+"Tu as épuisé tes scores ce mois-ci. Les nouveaux postes apparaissent sans "
+"score."
+
+#: ontdekken/views.py:121
+#, python-format
+msgid "%(n)s nieuwe posities gevonden."
+msgstr "%(n)s nouveaux postes trouvés."
+
+#: ontdekken/views.py:123
+#, python-format
+msgid "Niet gelukt bij: %(names)s. Zie Bronnen."
+msgstr "Échec pour : %(names)s. Voir Sources."
+
+#: ontdekken/views.py:134
+msgid "Dat is geen geldige link."
+msgstr "Ce n'est pas un lien valide."
+
+#: ontdekken/views.py:147
+#, python-format
+msgid ""
+"Ambitus kon de pagina niet lezen (%(reason)s). Plak de vacaturetekst erbij."
+msgstr ""
+"Ambitus n'a pas pu lire la page (%(reason)s). Colle le texte de l'offre "
+"avec."
+
+#: ontdekken/views.py:154
+msgid "Deze positie stond al in je lijst."
+msgstr "Ce poste était déjà dans ta liste."
+
+#: ontdekken/views.py:169
+msgid "Opgeslagen. Nieuwe posities worden hiermee gefilterd."
+msgstr "Enregistré. Les nouveaux postes seront filtrés ainsi."
+
+#: ontdekken/views.py:216
+msgid "Bron opgeslagen."
+msgstr "Source enregistrée."
+
+#: ontdekken/views.py:242
+#, python-format
+msgid "%(n)s organisaties toegevoegd."
+msgstr "%(n)s organisations ajoutées."
+
+#: ontdekken/views.py:397
+msgid "Ambitus vond geen feiten met een betrouwbare bron."
+msgstr "Ambitus n'a trouvé aucun fait avec une source fiable."
 
 #: templates/_ai_budget.html:1
 #, python-format
@@ -418,13 +920,19 @@ msgstr "Accueil"
 msgid "Oriëntatie"
 msgstr "Orientation"
 
-#: templates/_nav.html:3 templates/loopbaan/application_detail.html:4
+#: templates/_nav.html:3 templates/loopbaan/privacy.html:12
+#: templates/ontdekken/_subnav.html:1 templates/ontdekken/discover.html:2
+#: templates/ontdekken/discover.html:5
+msgid "Ontdekken"
+msgstr "Découvrir"
+
+#: templates/_nav.html:4 templates/loopbaan/application_detail.html:4
 #: templates/loopbaan/applications.html:2
 #: templates/loopbaan/applications.html:5 templates/loopbaan/home.html:17
 msgid "Sollicitaties"
 msgstr "Candidatures"
 
-#: templates/_nav.html:4 templates/loopbaan/home.html:10
+#: templates/_nav.html:5 templates/loopbaan/home.html:10
 #: templates/loopbaan/profile.html:2
 msgid "Profiel"
 msgstr "Profil"
@@ -439,6 +947,9 @@ msgstr "Compte"
 #: templates/loopbaan/application_form.html:26
 #: templates/loopbaan/document_detail.html:13
 #: templates/loopbaan/profile.html:27
+#: templates/ontdekken/organisation_form.html:8
+#: templates/ontdekken/search_settings.html:25
+#: templates/ontdekken/source_form.html:9
 msgid "Opslaan"
 msgstr "Enregistrer"
 
@@ -499,6 +1010,8 @@ msgstr "Supprimer définitivement"
 #: templates/accounts/delete.html:14
 #: templates/loopbaan/application_form.html:27
 #: templates/loopbaan/confirm_delete.html:8
+#: templates/ontdekken/organisation_form.html:9
+#: templates/ontdekken/source_form.html:10
 msgid "Annuleren"
 msgstr "Annuler"
 
@@ -622,6 +1135,7 @@ msgstr ""
 
 #: templates/loopbaan/ai_request.html:7
 #: templates/loopbaan/application_detail.html:27
+#: templates/ontdekken/organisation_detail.html:51
 msgid "Toevoegen"
 msgstr "Ajouter"
 
@@ -643,6 +1157,8 @@ msgstr "Ouvrir l'offre"
 
 #: templates/loopbaan/application_detail.html:23
 #: templates/loopbaan/application_form.html:3
+#: templates/ontdekken/organisation_detail.html:17
+#: templates/ontdekken/organisation_form.html:4
 msgid "Bewerken"
 msgstr "Modifier"
 
@@ -686,10 +1202,6 @@ msgstr "Supprimer la candidature"
 msgid "Nieuwe sollicitatie"
 msgstr "Nouvelle candidature"
 
-#: templates/loopbaan/applications.html:6 templates/loopbaan/home.html:18
-msgid "Nieuw"
-msgstr "Nouveau"
-
 #: templates/loopbaan/applications.html:9
 msgid "Lopend"
 msgstr "En cours"
@@ -728,6 +1240,7 @@ msgstr "Veux-tu vraiment supprimer « %(object)s » ? C'est irréversible."
 #: templates/loopbaan/confirm_delete.html:7
 #: templates/loopbaan/document_detail.html:15
 #: templates/loopbaan/orientation_detail.html:31
+#: templates/ontdekken/organisation_detail.html:34
 msgid "Verwijderen"
 msgstr "Supprimer"
 
@@ -997,19 +1510,33 @@ msgstr ""
 "entraîner ses modèles. Ne mets rien dans Ambitus que tu ne veux pas "
 "partager, comme un numéro d'identité ou des informations médicales."
 
-#: templates/loopbaan/privacy.html:12
+#: templates/loopbaan/privacy.html:13
+msgid ""
+"Als je bronnen instelt, haalt Ambitus daar een paar keer per dag nieuwe "
+"posities op. Die sites zien je zoekwoorden, maar niet wie je bent. Nieuwe "
+"posities beoordeelt Ambitus automatisch: dan gaan je profiel (zonder cv), "
+"wat je zoekt en de gevonden vacatures naar Anthropic, ook als je niet op een"
+" knop drukt. Zonder bronnen gebeurt dat niet."
+msgstr ""
+"Si tu configures des sources, Ambitus y récupère de nouveaux postes "
+"plusieurs fois par jour. Ces sites voient tes mots-clés, mais pas qui tu es."
+" Ambitus note les nouveaux postes automatiquement : ton profil (sans CV), ce"
+" que tu cherches et les postes trouvés sont envoyés à Anthropic, même si tu "
+"n'appuies sur aucun bouton. Sans sources, ça n'arrive pas."
+
+#: templates/loopbaan/privacy.html:14
 msgid "Waar"
 msgstr "Où"
 
-#: templates/loopbaan/privacy.html:13
+#: templates/loopbaan/privacy.html:15
 msgid "De gegevens staan op een server in de EU."
 msgstr "Les données sont stockées sur un serveur dans l'UE."
 
-#: templates/loopbaan/privacy.html:14
+#: templates/loopbaan/privacy.html:16
 msgid "Jouw rechten"
 msgstr "Tes droits"
 
-#: templates/loopbaan/privacy.html:15
+#: templates/loopbaan/privacy.html:17
 msgid ""
 "Je kunt op je accountpagina al je gegevens downloaden en je account met "
 "alles erin definitief verwijderen."
@@ -1033,10 +1560,310 @@ msgstr ""
 msgid "Over jou"
 msgstr "À propos de toi"
 
-#: templates/loopbaan/profile.html:17
+#: templates/loopbaan/profile.html:17 templates/ontdekken/_subnav.html:5
+#: templates/ontdekken/search_settings.html:2
+#: templates/ontdekken/search_settings.html:4
 msgid "Wat je zoekt"
 msgstr "Ce que tu cherches"
 
 #: templates/loopbaan/profile.html:24
 msgid "Cv"
 msgstr "CV"
+
+#: templates/ontdekken/_delete.html:3
+msgid "Dit kan niet ongedaan worden gemaakt."
+msgstr "Impossible d'annuler."
+
+#: templates/ontdekken/_delete.html:4
+msgid "Ja, verwijderen"
+msgstr "Oui, supprimer"
+
+#: templates/ontdekken/_position.html:7
+msgid "Score"
+msgstr "Score"
+
+#: templates/ontdekken/_position.html:13
+msgid "Start"
+msgstr "Début"
+
+#: templates/ontdekken/_position.html:21 templates/ontdekken/discover.html:27
+msgid "Niet voor mij"
+msgstr "Pas pour moi"
+
+#: templates/ontdekken/_position.html:23
+msgid "Naar sollicitatie"
+msgstr "Voir la candidature"
+
+#: templates/ontdekken/_position.html:25
+msgid "Toch tonen"
+msgstr "Afficher quand même"
+
+#: templates/ontdekken/_subnav.html:2
+msgid "Posities"
+msgstr "Postes"
+
+#: templates/ontdekken/_subnav.html:3
+#: templates/ontdekken/organisation_detail.html:4
+#: templates/ontdekken/organisation_form.html:3
+#: templates/ontdekken/organisations.html:2
+#: templates/ontdekken/organisations.html:5
+msgid "Organisaties"
+msgstr "Organisations"
+
+#: templates/ontdekken/_subnav.html:4 templates/ontdekken/source_form.html:3
+#: templates/ontdekken/sources.html:2 templates/ontdekken/sources.html:4
+msgid "Bronnen"
+msgstr "Sources"
+
+#: templates/ontdekken/discover.html:8
+msgid "Zoeken…"
+msgstr "Recherche…"
+
+#: templates/ontdekken/discover.html:8
+msgid "Nu zoeken"
+msgstr "Chercher maintenant"
+
+#: templates/ontdekken/discover.html:16
+msgid ""
+"Ambitus zoekt voor je in vacaturebanken, RSS-feeds en op de carrièrepagina's"
+" van organisaties die je kiest, en zet bovenaan wat het best bij je past."
+msgstr ""
+"Ambitus cherche pour toi dans les sites d'emploi, les flux RSS et les pages "
+"carrières des organisations que tu choisis, et met en haut ce qui te "
+"correspond le mieux."
+
+#: templates/ontdekken/discover.html:18
+msgid "Vertel wat je zoekt"
+msgstr "Dis ce que tu cherches"
+
+#: templates/ontdekken/discover.html:19
+msgid "Kies waar Ambitus kijkt"
+msgstr "Choisis où Ambitus cherche"
+
+#: templates/ontdekken/discover.html:31
+msgid "Nog niets nieuws. Ambitus kijkt een paar keer per dag."
+msgstr "Rien de nouveau. Ambitus vérifie plusieurs fois par jour."
+
+#: templates/ontdekken/discover.html:32
+msgid "Niets hier."
+msgstr "Rien ici."
+
+#: templates/ontdekken/discover.html:36
+msgid "Nog zonder score"
+msgstr "Pas encore de score"
+
+#: templates/ontdekken/discover.html:41
+#, python-format
+msgid "%(n)s positie onder je drempel (%(min)s)"
+msgid_plural "%(n)s posities onder je drempel (%(min)s)"
+msgstr[0] "%(n)s poste sous ton seuil (%(min)s)"
+msgstr[1] "%(n)s postes sous ton seuil (%(min)s)"
+
+#: templates/ontdekken/discover.html:46
+msgid "Zelf een vacature gevonden?"
+msgstr "Tu as trouvé une offre toi-même ?"
+
+#: templates/ontdekken/discover.html:49
+msgid "Even geduld…"
+msgstr "Un instant…"
+
+#: templates/ontdekken/discover.html:49
+msgid "Toevoegen en beoordelen"
+msgstr "Ajouter et évaluer"
+
+#: templates/ontdekken/discover.html:52
+#, python-format
+msgid "Nog %(n)s score-ronde deze maand (tien posities per ronde)."
+msgid_plural "Nog %(n)s score-rondes deze maand (tien posities per ronde)."
+msgstr[0] "Encore %(n)s tour de notation ce mois-ci (dix postes par tour)."
+msgstr[1] "Encore %(n)s tours de notation ce mois-ci (dix postes par tour)."
+
+#: templates/ontdekken/organisation_detail.html:13
+msgid "Gevolgd"
+msgstr "Suivie"
+
+#: templates/ontdekken/organisation_detail.html:20
+msgid "Wat we weten"
+msgstr "Ce qu'on sait"
+
+#: templates/ontdekken/organisation_detail.html:26
+msgid "elk jaar"
+msgstr "chaque année"
+
+#: templates/ontdekken/organisation_detail.html:30
+#, python-format
+msgid "zeker, gecontroleerd %(d)s"
+msgstr "sûr, vérifié le %(d)s"
+
+#: templates/ontdekken/organisation_detail.html:30
+msgid "niet gecontroleerd"
+msgstr "non vérifié"
+
+#: templates/ontdekken/organisation_detail.html:33
+msgid "Toch niet zeker"
+msgstr "Finalement pas sûr"
+
+#: templates/ontdekken/organisation_detail.html:33
+msgid "Bron gelezen, klopt"
+msgstr "Source lue, c'est juste"
+
+#: templates/ontdekken/organisation_detail.html:40
+msgid "Nog niets."
+msgstr "Rien pour l'instant."
+
+#: templates/ontdekken/organisation_detail.html:43
+msgid "Opnieuw uitzoeken"
+msgstr "Chercher à nouveau"
+
+#: templates/ontdekken/organisation_detail.html:43
+msgid "Laat Ambitus het uitzoeken"
+msgstr "Laisse Ambitus chercher"
+
+#: templates/ontdekken/organisation_detail.html:45
+msgid ""
+"Ambitus zoekt of ze stagiairs nemen, wanneer je je aanmeldt en of ze een "
+"praktijk in jouw richting hebben. Elk feit krijgt een bron."
+msgstr ""
+"Ambitus cherche s'ils prennent des stagiaires, quand postuler et s'ils ont "
+"une activité dans ton domaine. Chaque fait a une source."
+
+#: templates/ontdekken/organisation_detail.html:48
+msgid "Zelf iets toevoegen"
+msgstr "Ajouter quelque chose toi-même"
+
+#: templates/ontdekken/organisation_detail.html:57
+msgid "Gevonden posities"
+msgstr "Postes trouvés"
+
+#: templates/ontdekken/organisation_detail.html:63
+msgid "Organisatie verwijderen"
+msgstr "Supprimer l'organisation"
+
+#: templates/ontdekken/organisation_form.html:4
+msgid "Nieuwe organisatie"
+msgstr "Nouvelle organisation"
+
+#: templates/ontdekken/organisations.html:9
+msgid ""
+"Plekken waar je wilt werken, ook als ze geen vacature hebben. Ambitus kan "
+"uitzoeken of ze stagiairs nemen en hun carrièrepagina volgen."
+msgstr ""
+"Les endroits où tu aimerais travailler, même sans offre. Ambitus peut "
+"chercher s'ils prennent des stagiaires et suivre leur page carrières."
+
+#: templates/ontdekken/organisations.html:13
+msgid "gevolgd"
+msgstr "suivie"
+
+#: templates/ontdekken/organisations.html:16
+msgid ""
+"Nog geen organisaties. Voeg er zelf een toe of laat Ambitus suggesties doen."
+msgstr ""
+"Pas encore d'organisations. Ajoutes-en une ou laisse Ambitus faire des "
+"suggestions."
+
+#: templates/ontdekken/organisations.html:19
+msgid "Suggesties van Ambitus"
+msgstr "Suggestions d'Ambitus"
+
+#: templates/ontdekken/organisations.html:22
+msgid ""
+"Ambitus zoekt op het web en noemt bij elk feit de bron. Controleer de bron "
+"voordat je erop vertrouwt."
+msgstr ""
+"Ambitus cherche sur le web et donne la source de chaque fait. Vérifie la "
+"source avant de t'y fier."
+
+#: templates/ontdekken/organisations.html:23
+msgid "Organisaties zoeken"
+msgstr "Chercher des organisations"
+
+#: templates/ontdekken/search_settings.html:28
+msgid "Wat Ambitus van je leerde"
+msgstr "Ce qu'Ambitus a appris de toi"
+
+#: templates/ontdekken/search_settings.html:30
+msgid ""
+"Als je posities op je lijst zet of wegklikt, telt Ambitus dat mee in de "
+"score van nieuwe posities. Hier kun je dat bijsturen."
+msgstr ""
+"Quand tu ajoutes des postes à ta liste ou les écartes, Ambitus en tient "
+"compte pour noter les nouveaux. Tu peux ajuster ça ici."
+
+#: templates/ontdekken/search_settings.html:35
+msgid "zelf ingesteld"
+msgstr "réglé par toi"
+
+#: templates/ontdekken/search_settings.html:37
+msgid "Minder"
+msgstr "Moins"
+
+#: templates/ontdekken/search_settings.html:38
+msgid "Meer"
+msgstr "Plus"
+
+#: templates/ontdekken/search_settings.html:39
+msgid "Wissen"
+msgstr "Effacer"
+
+#: templates/ontdekken/search_settings.html:45
+msgid "Nog niets geleerd."
+msgstr "Rien appris pour l'instant."
+
+#: templates/ontdekken/source_form.html:4
+msgid "Nieuwe bron"
+msgstr "Nouvelle source"
+
+#: templates/ontdekken/source_form.html:13
+msgid "Bron verwijderen"
+msgstr "Supprimer la source"
+
+#: templates/ontdekken/sources.html:9
+msgid "Uit"
+msgstr "Désactivée"
+
+#: templates/ontdekken/sources.html:11
+#, python-format
+msgid "%(when)s geleden · %(n)s nieuw"
+msgstr "il y a %(when)s · %(n)s nouveaux"
+
+#: templates/ontdekken/sources.html:12
+msgid "Nog niet gecontroleerd"
+msgstr "Pas encore vérifiée"
+
+#: templates/ontdekken/sources.html:15
+msgid ""
+"Nog geen bronnen. Ambitus kijkt een paar keer per dag in elke bron of er "
+"nieuwe posities zijn."
+msgstr ""
+"Pas encore de sources. Ambitus vérifie chaque source plusieurs fois par "
+"jour."
+
+#: templates/ontdekken/sources.html:17
+msgid "Bron toevoegen"
+msgstr "Ajouter une source"
+
+#: templates/ontdekken/sources.html:19
+msgid "Vacaturebank met banen en stages uit heel Europa. Je zoekt per land."
+msgstr ""
+"Site d'emploi avec des postes et stages dans toute l'Europe. Tu cherches par"
+" pays."
+
+#: templates/ontdekken/sources.html:20
+msgid ""
+"Veel vacaturesites en organisaties bieden een feed met nieuwe vacatures."
+msgstr ""
+"Beaucoup de sites d'emploi et d'organisations proposent un flux des "
+"nouvelles offres."
+
+#: templates/ontdekken/sources.html:21
+msgid "Je eigen feedlezer: Ambitus leest je ongelezen items."
+msgstr "Ton propre lecteur de flux : Ambitus lit tes éléments non lus."
+
+#: templates/ontdekken/sources.html:22
+msgid "Carrièrepagina's"
+msgstr "Pages carrières"
+
+#: templates/ontdekken/sources.html:22
+msgid "Houd de vacaturepagina van een organisatie in de gaten."
+msgstr "Surveille la page des offres d'une organisation."

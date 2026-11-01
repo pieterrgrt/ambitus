@@ -1,0 +1,64 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ item.name }} · Ambitus{% endblock %}
+{% block content %}
+<p class="eyebrow"><a href="{% url 'organisation_list' %}">← {% translate "Organisaties" %}</a></p>
+<h1>{{ item.name }}</h1>
+<p class="lead">{{ item.get_kind_display }}{% if item.city %} · {{ item.city }}{% endif %}{% if item.country %}, {{ item.country }}{% endif %}</p>
+
+<div class="card">
+  <ul class="list">
+    <li><span class="muted">{% translate "Stagiairs" %}</span><br><strong>{{ item.get_takes_interns_display }}</strong></li>
+    {% if item.website %}<li><a href="{{ item.website }}" target="_blank" rel="noopener noreferrer">{% translate "Website" %} ↗</a></li>{% endif %}
+    {% if item.careers_url %}<li><a href="{{ item.careers_url }}" target="_blank" rel="noopener noreferrer">{% translate "Pagina met vacatures of stages" %} ↗</a>
+      {% if item.watch_careers %}<br><span class="muted">{% translate "Gevolgd" %}{% if item.careers_status %} · {{ item.careers_status }}{% endif %}{% if item.careers_checked_at %} · {{ item.careers_checked_at|timesince }}{% endif %}</span>{% endif %}</li>{% endif %}
+    {% if item.connection %}<li><span class="muted">{% translate "Ken je er iemand?" %}</span><br>{{ item.connection|linebreaksbr }}</li>{% endif %}
+    {% if item.notes %}<li><span class="muted">{% translate "Notities" %}</span><br>{{ item.notes|linebreaksbr }}</li>{% endif %}
+  </ul>
+  <div class="actions"><a class="button small" href="{% url 'organisation_edit' item.pk %}">{% translate "Bewerken" %}</a></div>
+</div>
+
+<h2>{% translate "Wat we weten" %}</h2>
+<div class="card">
+  {% if facts %}
+    <ul class="list">
+      {% for f in facts %}
+        <li class="fact{% if not f.verified %} unsure{% endif %}">
+          <span class="eyebrow">{{ f.get_topic_display }}{% if f.opens_on or f.closes_on %} · {% if f.opens_on %}{{ f.opens_on|date:"j M Y" }}{% endif %}–{% if f.closes_on %}{{ f.closes_on|date:"j M Y" }}{% endif %}{% if f.recurring %} ({% translate "elk jaar" %}){% endif %}{% endif %}</span>
+          <p style="margin:2px 0">{{ f.text }}</p>
+          <span class="help">
+            {% if f.source_url %}<a href="{{ f.source_url }}" target="_blank" rel="noopener noreferrer">{% translate "Bron" %} ↗</a>{% if f.source_date %} ({{ f.source_date }}){% endif %} · {% endif %}
+            {{ f.get_origin_display }} · {% if f.verified %}{% blocktranslate with d=f.checked_on|date:"j M Y" %}zeker, gecontroleerd {{ d }}{% endblocktranslate %}{% else %}{% translate "niet gecontroleerd" %}{% endif %}
+          </span>
+          <div class="actions">
+            <form method="post" action="{% url 'fact_verify' item.pk f.pk %}">{% csrf_token %}<button class="button small" type="submit">{% if f.verified %}{% translate "Toch niet zeker" %}{% else %}{% translate "Bron gelezen, klopt" %}{% endif %}</button></form>
+            <form method="post" action="{% url 'fact_delete' item.pk f.pk %}">{% csrf_token %}<button class="button small" type="submit">{% translate "Verwijderen" %}</button></form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">{% translate "Nog niets." %}</p>
+  {% endif %}
+  <form method="post" action="{% url 'organisation_research' item.pk %}" style="margin-top:12px">{% csrf_token %}
+    {% if item.researched_at %}{% translate "Opnieuw uitzoeken" as label %}{% else %}{% translate "Laat Ambitus het uitzoeken" as label %}{% endif %}
+    {% include "_ai_submit.html" %}
+    <p class="help">{% translate "Ambitus zoekt of ze stagiairs nemen, wanneer je je aanmeldt en of ze een praktijk in jouw richting hebben. Elk feit krijgt een bron." %}</p>
+    {% include "_ai_budget.html" %}
+  </form>
+  <details style="margin-top:12px"{% if fact_form.errors %} open{% endif %}><summary>{% translate "Zelf iets toevoegen" %}</summary>
+    <form method="post">{% csrf_token %}
+      {% with form=fact_form %}{% include "_form.html" %}{% endwith %}
+      <button class="button primary small" type="submit">{% translate "Toevoegen" %}</button>
+    </form>
+  </details>
+</div>
+
+{% if candidates %}
+<h2>{% translate "Gevonden posities" %}</h2>
+<div class="card"><ul class="list">
+  {% for c in candidates %}<li><a href="{{ c.url }}" target="_blank" rel="noopener noreferrer"><strong>{{ c.title }}</strong><br><span class="muted">{{ c.found_at|date:"j M" }} · {{ c.get_status_display }}</span></a></li>{% endfor %}
+</ul></div>
+{% endif %}
+
+{% url 'organisation_delete' item.pk as action %}{% translate "Organisatie verwijderen" as label %}{% include "ontdekken/_delete.html" %}
+{% endblock %}

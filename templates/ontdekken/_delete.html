@@ -1,0 +1,6 @@
+{% load i18n %}<details style="margin-top:24px"><summary class="muted">{{ label }}</summary>
+  <form method="post" action="{{ action }}">{% csrf_token %}
+    <p>{% translate "Dit kan niet ongedaan worden gemaakt." %}</p>
+    <button class="button danger small" type="submit">{% translate "Ja, verwijderen" %}</button>
+  </form>
+</details>

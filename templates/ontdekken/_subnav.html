@@ -1,0 +1,6 @@
+{% load i18n %}<nav class="subnav" aria-label="{% translate 'Ontdekken' %}">
+  <a class="pill{% if page == 'discover' %} s-verstuurd{% endif %}" href="{% url 'discover' %}">{% translate "Posities" %}</a>
+  <a class="pill{% if page == 'organisations' %} s-verstuurd{% endif %}" href="{% url 'organisation_list' %}">{% translate "Organisaties" %}</a>
+  <a class="pill{% if page == 'sources' %} s-verstuurd{% endif %}" href="{% url 'source_list' %}">{% translate "Bronnen" %}</a>
+  <a class="pill{% if page == 'settings' %} s-verstuurd{% endif %}" href="{% url 'search_settings' %}">{% translate "Wat je zoekt" %}</a>
+</nav>
